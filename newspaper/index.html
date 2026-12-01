@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>사돈일보 — 상견례 신문 만들기</title>
+<meta name="description" content="상견례 신문 '사돈일보'를 내 가족 이야기로 만들고 A3 인쇄용 PDF로 저장하는 무료 웹 에디터." />
+<meta property="og:title" content="사돈일보 — 상견례 신문 만들기" />
+<meta property="og:description" content="로그인 없이, 내 가족 이야기로 채워서 A3 인쇄용 PDF로. 만든 사람: 빡지(@ginapie_wedding)" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%2317130f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20font-size%3D%2236%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6f3ea%22%20font-family%3D%22serif%22%3E%E6%9F%BB%3C%2Ftext%3E%3C%2Fsvg%3E" />
+<meta name="theme-color" content="#f2efe6" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/newspaper.css" />
+<link rel="stylesheet" href="css/editor.css" />
+</head>
+<body data-view="edit">
+
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="brand">
+      <span class="brand-mark">査</span>
+      <span class="brand-txt"><strong>사돈일보</strong><small>made by 빡지(@ginapie_wedding)</small></span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="edit" class="on">편집하기</button>
+      <button data-tab="p1">1면 미리보기</button>
+      <button data-tab="p2">2면 미리보기</button>
+    </nav>
+    <div class="actions">
+      <span class="save-state" id="saveState">자동 저장</span>
+      <button class="btn opt" id="btnReset">예시로 초기화</button>
+      <button class="btn" id="btnPng1">1면 PNG</button>
+      <button class="btn" id="btnPng2">2면 PNG</button>
+      <button class="btn primary" id="btnPdf">A3 인쇄용 PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="workspace">
+
+  <!-- ==================================================== 편집 패널 -->
+  <aside class="panel" id="panel">
+    <div class="panel-intro">
+      <h2>내 가족 이야기로 채워보세요</h2>
+      <p>입력하는 즉시 오른쪽 지면에 반영되고, 이 브라우저에만 자동 저장돼요. 사진은 서버로 올라가지 않습니다.</p>
+      <p class="credit-line">Made with <b>빡지(@ginapie_wedding)</b> 상견례 킷 · 무료로 쓰셔도 됩니다</p>
+      <button class="chip ghost reset-inline" id="btnReset2">예시로 초기화</button>
+    </div>
+
+    <!-- 0. 머리글 -->
+    <section class="sec open" data-sec="0">
+      <button class="sec-head"><span class="num">0</span>신문 머리글<span class="caret">▶</span></button>
+      <div class="sec-body">
+        <div class="f"><label>제호</label><input type="text" data-in="masthead.title" /></div>
+        <div class="f"><label>제호 한자(또는 영문)</label><input type="text" data-in="masthead.titleSub" /></div>
+        <div class="f row2">
+          <div><label>호수</label><input type="text" data-in="masthead.issue" /></div>
+          <div><label>발행일</label><input type="text" data-in="masthead.date" /></div>
+        </div>
+        <div class="f"><label>발행인</label><input type="text" data-in="masthead.publisher" /></div>
+        <div class="f"><label>편집</label><input type="text" data-in="masthead.editor" /></div>
+      </div>
+    </section>
+
+    <!-- 1. 2세 계획 -->
+    <section class="sec" data-sec="1">
+      <button class="sec-head"><span class="num">1</span>1면 · 2세 계획<span class="caret">▶</span></button>
+      <div class="sec-body">
+        <div class="f"><label>제목</label><textarea data-in="p1.baby.head" rows="2"></textarea></div>
+        <div class="f"><label>부제</label><input type="text" data-in="p1.baby.sub" /></div>
+        <div class="f">
+          <label>커플 사진</label>
+          <div class="ph-ctl">
+            <div class="ph-thumb"><img data-thumb="p1.baby.photo.couple" alt="" /></div>
+            <div class="btns">
+              <button class="chip" data-pick="p1.baby.photo.couple">사진 선택</button>
+              <button class="chip" data-bwtoggle="p1.baby.photo.couple">흑백</button>
+              <button class="chip ghost" data-clear="p1.baby.photo.couple">비우기</button>
+            </div>
+          </div>
+        </div>
+        <div class="f row2">
+          <div>
+            <label>아들 사진</label>
+            <div class="ph-ctl">
+              <div class="ph-thumb"><img data-thumb="p1.baby.photo.boy" alt="" /></div>
+              <div class="btns">
+                <button class="chip" data-pick="p1.baby.photo.boy">선택</button>
+                <button class="chip" data-bwtoggle="p1.baby.photo.boy">흑백</button>
+                <button class="chip ghost" data-clear="p1.baby.photo.boy">비우기</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label>딸 사진</label>
+            <div class="ph-ctl">
+              <div class="ph-thumb"><img data-thumb="p1.baby.photo.girl" alt="" /></div>
+              <div class="btns">
+                <button class="chip" data-pick="p1.baby.photo.girl">선택</button>
+                <button class="chip" data-bwtoggle="p1.baby.photo.girl">흑백</button>
+                <button class="chip ghost" data-clear="p1.baby.photo.girl">비우기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="f row2">
+          <div><label>아들 캡션</label><input type="text" data-in="p1.baby.boyLabel" /></div>
+          <div><label>딸 캡션</label><input type="text" data-in="p1.baby.girlLabel" /></div>
+        </div>
+        <div class="f"><label>참고 TMI</label><textarea data-in="p1.baby.tmi" rows="3"></textarea></div>
+      </div>
+    </section>
+
+    <!-- 2. 부모님께 한마디 -->
+    <section class="sec" data-sec="2">
+      <button class="sec-head"><span class="num">2</span>1면 · 부모님께 한마디<span class="caret">▶</span></button>
+      <div class="sec-body">
+        <div class="f"><label>제목</label><textarea data-in="p1.parents.head" rows="2"></textarea></div>
+        <div class="f"><label>부제</label><input type="text" data-in="p1.parents.sub" /></div>
+        <div class="f">
+          <label>사진</label>
+          <div class="ph-ctl">
+            <div class="ph-thumb"><img data-thumb="p1.parents.photo" alt="" /></div>
+            <div class="btns">
+              <button class="chip" data-pick="p1.parents.photo">사진 선택</button>
+              <button class="chip" data-bwtoggle="p1.parents.photo">흑백</button>
+              <button class="chip ghost" data-clear="p1.parents.photo">비우기</button>
+            </div>
+          </div>
+        </div>
+        <div class="f row2">
+          <div><label>신랑 이름</label><input type="text" data-in="p1.parents.groomName" /></div>
+          <div><label>신부 이름</label><input type="text" data-in="p1.parents.brideName" /></div>
+        </div>
+        <div class="f"><label>신랑 한마디</label><textarea data-in="p1.parents.groomNote" rows="3"></textarea></div>
+        <div class="f"><label>신부 한마디</label><textarea data-in="p1.parents.brideNote" rows="3"></textarea></div>
+      </div>
+    </section>
+
+    <!-- 3. 단독 메인 -->
+    <section class="sec" data-sec="3">
+      <button class="sec-head"><span class="num">3</span>1면 · 단독 메인 기사<span class="caret">▶</span></button>
+      <div class="sec-body">
+        <div class="f"><label>머리표 (예: [단독])</label><input type="text" data-in="p1.main.kicker" /></div>
+        <div class="f"><label>헤드라인</label><textarea data-in="p1.main.head" rows="2"></textarea></div>
+        <div class="f"><label>소제목</label><textarea data-in="p1.main.sub" rows="2"></textarea></div>
+        <div class="f"><label>본문</label><textarea class="tall" data-in="p1.main.body" rows="7"></textarea>
+          <div class="hint">줄바꿈으로 문단을 나눌 수 있어요.</div>
+        </div>
+        <div class="f">
+          <label>메인 사진</label>
+          <div class="ph-ctl">
+            <div class="ph-thumb"><img data-thumb="p1.main.photo" alt="" /></div>
+            <div class="btns">
+              <button class="chip" data-pick="p1.main.photo">사진 선택</button>
+              <button class="chip" data-bwtoggle="p1.main.photo">흑백</button>
+              <button class="chip ghost" data-clear="p1.main.photo">비우기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 화제의 인물 -->
+    <section class="sec" data-sec="4">
+      <button class="sec-head"><span class="num">4</span>1면 · 화제의 인물 프로필<span class="caret">▶</span></button>
+      <div class="sec-body">
+        <div class="f"><label>섹션 제목</label><input type="text" data-in="p1.people.head" /></div>
+        <div class="f"><label>부제</label><input type="text" data-in="p1.people.sub" /></div>
+
+        <div class="tree-editor">
+          <h4>신랑</h4>
+          <div class="member">
+            <div class="grid">
+              <input type="text" data-in="p1.people.groom.name" placeholder="이름" />
+              <input type="text" data-in="p1.people.groom.age" placeholder="나이 (예: 29)" />
+              <input type="text" data-in="p1.people.groom.birth" placeholder="생년월일" />
+              <input type="text" data-in="p1.people.groom.mbti" placeholder="MBTI" />
+            </div>
+            <div class="grid one"><input type="text" data-in="p1.people.groom.mbtiNote" placeholder="MBTI 한 줄 설명 (괄호 안에 들어갑니다)" /></div>
+            <div class="grid one"><input type="text" data-in="p1.people.groom.height" placeholder="키" /></div>
+            <div class="grid one"><input type="text" data-in="p1.people.groom.hobby" placeholder="취미" /></div>
+            <div class="grid one"><input type="text" data-in="p1.people.groom.food" placeholder="좋아하는 음식" /></div>
+            <div class="grid one"><input type="text" data-in="p1.people.groom.motto" placeholder="좌우명" /></div>
+            <div class="ph-ctl">
+              <div class="ph-thumb"><img data-thumb="p1.people.groom.photo" alt="" /></div>
+              <div class="btns">
+                <button class="chip" data-pick="p1.people.groom.photo">사진</button>
+                <button class="chip" data-bwtoggle="p1.people.groom.photo">흑백</button>
+                <button class="chip ghost" data-clear="p1.people.groom.photo">비우기</button>
+              </div>
+            </div>
+          </div>
+
+          <h4>신부</h4>
+          <div class="member">
+            <div class="grid">
+              <input type="text" data-in="p1.people.bride.name" placeholder="이름" />
+              <input type="text" data-in="p1.people.bride.age" placeholder="나이" />
+              <input type="text" data-in="p1.people.bride.birth" placeholder="생년월일" />
+              <input type="text" data-in="p1.people.bride.mbti" placeholder="MBTI" />
+            </div>
+            <div class="grid one"><input type="text" data-in="p1.people.bride.mbtiNote" placeholder="MBTI 한 줄 설명" /></div>
+            <div class="grid one"><input type="text" data-in="p1.people.bride.height" placeholder="키" /></div>
+            <div class="grid one"><input type="text" data-in="p1.people.bride.hobby" placeholder="취미" /></div>
+            <div class="grid one"><input type="text" data-in="p1.people.bride.food" placeholder="좋아하는 음식" /></div>
+            <div class="grid one"><input type="text" data-in="p1.people.bride.motto" placeholder="좌우명" /></div>
+            <div class="ph-ctl">
+              <div class="ph-thumb"><img data-thumb="p1.people.bride.photo" alt="" /></div>
+              <div class="btns">
+                <button class="chip" data-pick="p1.people.bride.photo">사진</button>
+                <button class="chip" data-bwtoggle="p1.people.bride.photo">흑백</button>
+                <button class="chip ghost" data-clear="p1.people.bride.photo">비우기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="f"><label>사진 아래 설명(작게)</label><input type="text" data-in="p1.people.footNote" /></div>
+      </div>
+    </section>
+
+    <!-- 5. 러브스토리 -->
+    <section class="sec" data-sec="5">
+      <button class="sec-head"><span class="num">5</span>2면 · 심층취재 러브스토리<span class="caret">▶</span></button>
+      <div class="sec-body">
+        <div class="f"><label>헤드라인</label><textarea data-in="p2.story.head" rows="2"></textarea></div>
+        <div class="f"><label>소제목</label><textarea data-in="p2.story.sub" rows="2"></textarea></div>
+        <div class="f"><label>본문</label><textarea class="tall" data-in="p2.story.body" rows="8"></textarea></div>
+        <div class="f">
+          <label>사진</label>
+          <div class="ph-ctl">
+            <div class="ph-thumb"><img data-thumb="p2.story.photo" alt="" /></div>
+            <div class="btns">
+              <button class="chip" data-pick="p2.story.photo">사진 선택</button>
+              <button class="chip" data-bwtoggle="p2.story.photo">흑백</button>
+              <button class="chip ghost" data-clear="p2.story.photo">비우기</button>
+            </div>
+          </div>
+        </div>
+        <div class="f"><label>하단 질문</label><input type="text" data-in="p2.story.qaTitle" /></div>
+        <div class="f"><label>질문에 대한 리드</label><textarea data-in="p2.story.qaText" rows="3"></textarea></div>
+      </div>
+    </section>
+
+    <!-- 6. 결혼준비 -->
+    <section class="sec" data-sec="6">
+      <button class="sec-head"><span class="num">6</span>2면 · 결혼준비 진행 상황<span class="caret">▶</span></button>
+      <div class="sec-body">
+        <div class="f"><label>제목</label><input type="text" data-in="p2.prep.head" /></div>
+        <div class="f"><label>인용문</label><input type="text" data-in="p2.prep.quote" /></div>
+        <div class="f"><label>본문</label><textarea data-in="p2.prep.body" rows="4"></textarea></div>
+        <div class="f">
+          <label>사진</label>
+          <div class="ph-ctl">
+            <div class="ph-thumb"><img data-thumb="p2.prep.photo" alt="" /></div>
+            <div class="btns">
+              <button class="chip" data-pick="p2.prep.photo">사진 선택</button>
+              <button class="chip" data-bwtoggle="p2.prep.photo">흑백</button>
+              <button class="chip ghost" data-clear="p2.prep.photo">비우기</button>
+            </div>
+          </div>
+        </div>
+        <div class="f"><label>양가 논의 사항 제목</label><input type="text" data-in="p2.prep.agendaTitle" /></div>
+        <div class="f"><label>양가 논의 사항 <span style="font-weight:400">(한 줄에 하나)</span></label>
+          <textarea data-in="p2.prep.agenda" rows="5"></textarea></div>
+        <div class="f"><label>앞으로의 일정 제목</label><input type="text" data-in="p2.prep.planTitle" /></div>
+        <div class="f"><label>앞으로의 일정 <span style="font-weight:400">(한 줄에 하나)</span></label>
+          <textarea data-in="p2.prep.plan" rows="5"></textarea></div>
+      </div>
+    </section>
+
+    <!-- 7. 가계도 -->
+    <section class="sec" data-sec="7">
+      <button class="sec-head"><span class="num">7</span>2면 · 양가 가족 가계도<span class="caret">▶</span></button>
+      <div class="sec-body">
+        <div class="f"><label>섹션 제목</label><input type="text" data-in="p2.tree.head" /></div>
+        <div class="f"><label>부제</label><input type="text" data-in="p2.tree.sub" /></div>
+        <div id="treeEditor"></div>
+      </div>
+    </section>
+
+    <div class="panel-intro" style="background:#f5f2ea;border-top:1px solid #ece7dc;border-bottom:0">
+      <p>모든 내용은 이 브라우저에만 저장됩니다. 다른 기기에서 이어서 하려면 A3 PDF로 저장해 두세요.</p>
+    </div>
+  </aside>
+
+  <!-- ==================================================== 미리보기 -->
+  <main class="stagewrap" id="stagewrap">
+    <div class="stagebar">
+      <span class="lbl" id="stageLbl">미리보기</span>
+      <span class="sz">A3 가로 · 420 × 297 mm</span>
+      <button class="chip zoom-btn" id="btnZoom">확대</button>
+      <span class="spacer"></span>
+      <span class="hint">화면에 보이는 크기는 미리보기이며, 저장 파일은 A3 원본 크기입니다</span>
+    </div>
+
+    <div class="stage-name">PAGE 1 — 1면</div>
+    <div class="stage" id="stage1">
+      <div class="pscale" id="pscale1">
+        <!-- ============================ 1면 -->
+        <div class="page p1" id="page1">
+          <div class="sheet">
+            <div class="rule-double p1-top"></div>
+
+            <div class="block top">
+              <div class="col col-l">
+                <h2 class="hl hl-baby" data-out="p1.baby.head" data-fit></h2>
+                <p class="sub sub-center" data-out="p1.baby.sub" data-fit></p>
+                <div class="baby-stage">
+                  <figure class="ph couple" data-photo="p1.baby.photo.couple"><div class="ph-img"></div></figure>
+                  <div class="kids">
+                    <div class="kid">
+                      <span class="kid-lbl" data-out="p1.baby.boyLabel"></span>
+                      <i class="kid-line"></i>
+                      <figure class="ph kid-ph" data-photo="p1.baby.photo.boy"><div class="ph-img"></div></figure>
+                    </div>
+                    <div class="kid">
+                      <span class="kid-lbl" data-out="p1.baby.girlLabel"></span>
+                      <i class="kid-line"></i>
+                      <figure class="ph kid-ph" data-photo="p1.baby.photo.girl"><div class="ph-img"></div></figure>
+                    </div>
+                  </div>
+                </div>
+                <p class="tmi" data-fit><b>참고 TMI</b> <span data-out="p1.baby.tmi"></span></p>
+              </div>
+
+              <div class="vrule"></div>
+
+              <div class="col col-r">
+                <header class="mast">
+                  <div class="mast-row">
+                    <h1 class="mast-title" data-out="masthead.title"></h1>
+                    <span class="mast-sub" data-out="masthead.titleSub"></span>
+                  </div>
+                  <div class="dateline">
+                    <span data-out="masthead.issue"></span>
+                    <i>·</i>
+                    <span data-out="masthead.date"></span><span class="dl-word"> 발행</span>
+                    <i>·</i>
+                    <span>발행인 : <b data-out="masthead.publisher"></b></span>
+                    <i>·</i>
+                    <span>편집 : <b data-out="masthead.editor"></b></span>
+                  </div>
+                  <div class="rule-hair"></div>
+                </header>
+
+                <h2 class="hl-lg hl-main" data-fit><span class="kicker" data-out="p1.main.kicker"></span> <span data-out="p1.main.head"></span></h2>
+
+                <div class="main-body">
+                  <figure class="ph main-ph" data-photo="p1.main.photo"><div class="ph-img"></div></figure>
+                  <div class="main-text">
+                    <h3 class="subhead" data-out="p1.main.sub" data-fit></h3>
+                    <p class="body" data-out="p1.main.body" data-fit></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hr-dashed"></div>
+
+            <div class="block bot">
+              <div class="col col-l thanks">
+                <h2 class="hl" data-out="p1.parents.head" data-fit></h2>
+                <p class="sub sub-center" data-out="p1.parents.sub" data-fit></p>
+                <figure class="ph thanks-ph" data-photo="p1.parents.photo"><div class="ph-img"></div></figure>
+                <div class="notes">
+                  <div class="note">
+                    <b data-out="p1.parents.groomName"></b>
+                    <p data-out="p1.parents.groomNote" data-fit></p>
+                  </div>
+                  <div class="note">
+                    <b data-out="p1.parents.brideName"></b>
+                    <p data-out="p1.parents.brideNote" data-fit></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vrule"></div>
+
+              <div class="col col-r people">
+                <h2 class="hl-sm" data-out="p1.people.head"></h2>
+                <p class="sub-sm" data-out="p1.people.sub" data-fit></p>
+                <div class="profiles">
+                  <div class="prof-info left">
+                    <p class="prof-name"><em class="prof-role">신랑</em> <b data-out="p1.people.groom.name"></b> <span data-out="p1.people.groom.age"></span></p>
+                    <p class="prof-line" data-out="p1.people.groom.birth"></p>
+                    <p class="prof-line">MBTI : <span data-out="p1.people.groom.mbti"></span></p>
+                    <p class="prof-line dim" data-out="p1.people.groom.mbtiNote"></p>
+                    <p class="prof-line">키 : <span data-out="p1.people.groom.height"></span></p>
+                    <p class="prof-line">취미 : <span data-out="p1.people.groom.hobby"></span></p>
+                    <p class="prof-line">좋아하는 음식 : <span data-out="p1.people.groom.food"></span></p>
+                    <p class="prof-motto-lbl">좌우명</p>
+                    <p class="prof-motto" data-out="p1.people.groom.motto" data-fit></p>
+                  </div>
+                  <figure class="ph prof-ph" data-photo="p1.people.groom.photo"><div class="ph-img"></div></figure>
+                  <figure class="ph prof-ph" data-photo="p1.people.bride.photo"><div class="ph-img"></div></figure>
+                  <div class="prof-info right">
+                    <p class="prof-name"><em class="prof-role">신부</em> <b data-out="p1.people.bride.name"></b> <span data-out="p1.people.bride.age"></span></p>
+                    <p class="prof-line" data-out="p1.people.bride.birth"></p>
+                    <p class="prof-line">MBTI : <span data-out="p1.people.bride.mbti"></span></p>
+                    <p class="prof-line dim" data-out="p1.people.bride.mbtiNote"></p>
+                    <p class="prof-line">키 : <span data-out="p1.people.bride.height"></span></p>
+                    <p class="prof-line">취미 : <span data-out="p1.people.bride.hobby"></span></p>
+                    <p class="prof-line">좋아하는 음식 : <span data-out="p1.people.bride.food"></span></p>
+                    <p class="prof-motto-lbl">좌우명</p>
+                    <p class="prof-motto" data-out="p1.people.bride.motto" data-fit></p>
+                  </div>
+                </div>
+                <p class="footnote" data-out="p1.people.footNote"></p>
+              </div>
+            </div>
+
+            <footer class="pagefoot">
+              <span data-out="masthead.title"></span>
+              <span class="pf-dot">·</span>
+              <span data-out="masthead.date"></span>
+              <span class="pf-pg">1</span>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-name">PAGE 2 — 2면</div>
+    <div class="stage" id="stage2">
+      <div class="pscale" id="pscale2">
+        <!-- ============================ 2면 -->
+        <div class="page p2" id="page2">
+          <div class="sheet">
+            <div class="rule-double p2-top"></div>
+
+            <div class="cols">
+              <div class="col col-l">
+                <section class="story">
+                  <h2 class="hl story-hl" data-fit data-out="p2.story.head"></h2>
+                  <div class="story-body">
+                    <figure class="ph story-ph" data-photo="p2.story.photo"><div class="ph-img"></div></figure>
+                    <div class="story-text">
+                      <h3 class="subhead" data-out="p2.story.sub" data-fit></h3>
+                      <p class="body" data-out="p2.story.body" data-fit></p>
+                    </div>
+                  </div>
+                  <div class="story-qa">
+                    <p class="qa-q" data-out="p2.story.qaTitle"></p>
+                    <p class="qa-a" data-out="p2.story.qaText" data-fit></p>
+                  </div>
+                </section>
+
+                <div class="hr-dashed"></div>
+
+                <section class="prep">
+                  <h2 class="hl prep-hl" data-fit data-out="p2.prep.head"></h2>
+                  <div class="prep-body">
+                    <figure class="ph prep-ph" data-photo="p2.prep.photo"><div class="ph-img"></div></figure>
+                    <div class="prep-text">
+                      <p class="quote" data-out="p2.prep.quote" data-fit></p>
+                      <p class="body" data-out="p2.prep.body" data-fit></p>
+                      <p class="list-title" data-out="p2.prep.agendaTitle"></p>
+                      <ul class="list" id="listAgenda"></ul>
+                      <p class="list-title" data-out="p2.prep.planTitle"></p>
+                      <ul class="list" id="listPlan"></ul>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="vrule"></div>
+
+              <div class="col col-r">
+                <header class="tree-head">
+                  <h2 class="hl-sm" data-out="p2.tree.head"></h2>
+                  <p class="tree-sub" data-out="p2.tree.sub"></p>
+                </header>
+
+                <section class="tree-block">
+                  <div class="tree" id="treeGroom"></div>
+                  <aside class="tmi-box">
+                    <h4 data-out="p2.tree.groom.tmiTitle"></h4>
+                    <p data-out="p2.tree.groom.tmi"></p>
+                  </aside>
+                </section>
+
+                <section class="tree-block">
+                  <div class="tree" id="treeBride"></div>
+                  <aside class="tmi-box">
+                    <h4 data-out="p2.tree.bride.tmiTitle"></h4>
+                    <p data-out="p2.tree.bride.tmi"></p>
+                  </aside>
+                </section>
+              </div>
+            </div>
+
+            <footer class="pagefoot">
+              <span data-out="masthead.title"></span>
+              <span class="pf-dot">·</span>
+              <span data-out="masthead.date"></span>
+              <span class="pf-pg">2</span>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<button class="mobile-fab" id="fabEdit">← 편집하기</button>
+
+<div class="overlay" id="busy" hidden>
+  <div class="busycard">
+    <div class="sp"></div>
+    <p id="busyMsg">지면을 만들고 있어요</p>
+    <small>잠시만 기다려 주세요 (10~20초)</small>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="filePicker" accept="image/*" hidden />
+
+<script src="vendor/html2canvas.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
