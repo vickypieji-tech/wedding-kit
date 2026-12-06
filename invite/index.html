@@ -441,11 +441,11 @@ body.viewing{overflow:hidden}
       <div class="row2">
         <div class="field">
           <label>신랑 이름</label>
-          <input type="text" data-bind="groom.name" placeholder="김하늘" autocomplete="off">
+          <input type="text" data-bind="groom.name" placeholder="박신랑" autocomplete="off">
         </div>
         <div class="field">
           <label>신부 이름</label>
-          <input type="text" data-bind="bride.name" placeholder="이봄" autocomplete="off">
+          <input type="text" data-bind="bride.name" placeholder="김신부" autocomplete="off">
         </div>
       </div>
       <div class="row2">
@@ -538,7 +538,7 @@ body.viewing{overflow:hidden}
       <div class="card-head"><span class="num">05</span><h2>장소</h2></div>
       <div class="field">
         <label>식당 · 장소 이름</label>
-        <input type="text" data-bind="place.name" placeholder="한옥마루" autocomplete="off">
+        <input type="text" data-bind="place.name" placeholder="온담한정식" autocomplete="off">
       </div>
       <div class="field">
         <label>주소</label>
@@ -576,7 +576,7 @@ body.viewing{overflow:hidden}
       <div class="row2">
         <div class="field">
           <label>서명</label>
-          <input type="text" data-bind="sign" placeholder="김하늘 · 이봄 올림" autocomplete="off">
+          <input type="text" data-bind="sign" placeholder="박신랑 · 김신부 올림" autocomplete="off">
         </div>
         <div class="field">
           <label>영문 서명 (선택)</label>
@@ -1041,36 +1041,36 @@ var ART = (function(){
 
 /* ---------- 기본 예시 (모두 가상의 샘플) ---------- */
 var DEFAULTS = {
-  groom:   { name: '김하늘', note: '1995 · ENFP' },
-  bride:   { name: '이봄',   note: '1996 · ISTJ' },
+  groom:   { name: '박신랑', note: '1997 · INTJ' },
+  bride:   { name: '김신부', note: '1997 · ENFP' },
   quote:   '나와 함께 늙어가요.\n가장 좋은 날은 아직 오지 않았으니.',
   quoteBy: '— 로버트 브라우닝, 「랍비 벤 에즈라」',
-  date:    '2027-05-15',
-  time:    '12:00',
+  date:    '2026-11-29',
+  time:    '11:30',
   place: {
-    name: '한옥마루',
+    name: '온담한정식',
     addr: '서울 종로구 북촌로 12',
     sub:  '북촌 골목 안 · 한정식 코스',
     dir:  '주차는 건물 뒤편 주차장을 이용하실 수 있어요. (2시간 무료)\n대중교통은 안국역 2번 출구에서 도보 7분입니다.',
-    phone: '',
-    hours: ''
+    phone: '02-000-0000',
+    hours: '매일 11:30 – 20:30'
   },
-  letter:  '안녕하십니까.\n김하늘, 이봄입니다.\n\n저희 두 사람이 서로의 가장 소중한 가족을 모시고 첫 인사를 드리는 자리를 준비했습니다.\n\n서로 다른 집에서 자라온 두 사람이 한자리에 서는 날, 그리고 두 가족이 처음으로 마주 앉는 날입니다.\n\n바쁘신 줄 알지만 오셔서 따뜻한 말씀으로 자리를 빛내 주시면 더없는 기쁨이 되겠습니다.',
-  sign:    '김하늘 · 이봄 올림',
-  signEn:  'WITH LOVE',
+  letter:  '안녕하십니까.\n박신랑, 김신부입니다.\n\n저희 두 사람이 서로의 가장 소중한\n가족을 모시고 첫 인사를 드리는\n자리를 준비했습니다.\n\n서로 다른 집에서 자라온 두 사람이\n한자리에 서는 날, 그리고 두 가족이\n처음으로 마주 앉는 날입니다.\n\n바쁘신 줄 알지만 오셔서 따뜻한\n말씀으로 자리를 빛내 주시면\n더없는 기쁨이 되겠습니다.\n\n정성껏 준비하여 편안하고\n오래 기억에 남는 시간으로\n모시겠습니다.',
+  sign:    '박신랑 · 김신부 올림',
+  signEn:  'PARK & KIM',
   clan: {
-    groom: { name: '김가네', groups: [
-      { role: '부모님', people: [ { name: '김정수', year: '1966' }, { name: '박미영', year: '1967' } ] },
-      { role: '가족',   people: [ { name: '김하람', year: '1998' }, { name: '김도윤', year: '2001' } ] }
+    groom: { name: '박가네', groups: [
+      { role: '부모님', people: [ { name: '박정호', year: '1966' }, { name: '고은정', year: '1966' } ] },
+      { role: '가족',   people: [ { name: '박지후', year: '1996' }, { name: '이규민', year: '1989' }, { name: '이하윤', year: '2026' }, { name: '박준서', year: '1999' } ] }
     ]},
-    bride: { name: '이가네', groups: [
-      { role: '부모님', people: [ { name: '이호석', year: '1965' }, { name: '정은주', year: '1968' } ] },
-      { role: '가족',   people: [ { name: '이여름', year: '1999' }, { name: '최민서', year: '1997' } ] }
+    bride: { name: '김가네', groups: [
+      { role: '부모님', people: [ { name: '김상철', year: '1966' }, { name: '윤미경', year: '1966' } ] },
+      { role: '가족',   people: [ { name: '김도현', year: '1990' }, { name: '강서연', year: '1992' }, { name: '김시온', year: '2021' }, { name: '김지우', year: '2024' }, { name: '김태우', year: '1993' } ] }
     ]}
   },
   notices: [
     { t: '편안하고 단정한 차림으로', x: '특별한 예복보다 편안하고 단정한 옷차림이면 충분합니다.' },
-    { t: '정갈한 한정식으로 준비했습니다', x: '서로의 이야기를 나누기 좋은 조용한 방으로 준비해 두었습니다.' },
+    { t: '골목 안 정갈한 한정식', x: '북촌 골목 안 한정식집에서 정갈한 코스로 준비했습니다. 오전 11시 30분에 시작합니다.' },
     { t: '처음이라 조금 어색해도 괜찮습니다', x: '서로의 이름을 천천히 나누는 것만으로 충분한 자리입니다.' }
   ],
   noticeNote: '편하게 오셔서 오래 이야기 나누다 가세요',
@@ -1089,7 +1089,7 @@ var DEFAULTS = {
     '가족만의 명언 {{or}} 가훈이 있나요?'
   ],
   tipNote: '“저희 애가 많이 부족한데~~”라고 말할 때 무의식적으로 고개 끄덕이기 주의',
-  cheer:   { setup: '서로 다른 두 집안이 만나', line: '이제 한 가족이 되려 합니다', emoji: '💐' },
+  cheer:   { setup: '서로 다른 둘이 만나', line: '이제 함께 낳아 가겠습니다', emoji: '👶🍼💕' },
   bgm:     'box',
   img:     { mode: 'preset', preset: 'arch', url: '', data: '', share: 'arch' }
 };
