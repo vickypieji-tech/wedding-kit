@@ -1888,10 +1888,30 @@ var KIT = (function(){
   })();
 
   /* ---------- 상태 ---------- */
+  /* 12/10 이전 저장본이 '손대지 않은 옛 예시'(일러스트·오르골) 그대로면 새 예시(사진 8컷·원곡)로 넘긴다.
+     이름·날짜 등를 고친 저장본은 그대로 둔다. */
+  function legacyDefault(){
+    var old = clone(KIT.DEFAULTS);
+    old.img = { mode: 'preset', preset: 'arch', url: '', data: '', share: 'arch' };
+    old.bgm = 'box';
+    delete old.mp3;
+    return old;
+  }
+  function isLegacyUntouched(saved){
+    if(!saved || typeof saved !== 'object') return false;
+    if(saved.mp3 && saved.mp3.data) return false;
+    var old = legacyDefault();
+    try{ return JSON.stringify(merge(old, saved)) === JSON.stringify(old); }catch(e){ return false; }
+  }
+
   function loadState(){
     try{
       var raw = localStorage.getItem(LSKEY);
-      if(raw) return merge(KIT.DEFAULTS, JSON.parse(raw));
+      if(raw){
+        var saved = JSON.parse(raw);
+        if(isLegacyUntouched(saved)) return clone(KIT.DEFAULTS);
+        return merge(KIT.DEFAULTS, saved);
+      }
     }catch(e){}
     return clone(KIT.DEFAULTS);
   }
@@ -2095,6 +2115,9 @@ var KIT = (function(){
     if(S.mp3 && S.mp3.data){
       mn.textContent = S.mp3.name || '내 음악';
       mnote.textContent = 'HTML 저장본에 담깁니다';
+    } else if((S.bgm || '') === 'song'){
+      mn.textContent = '예시 음원 · 세상 모든 것 위에 사랑이겠소';
+      mnote.textContent = '내 mp3를 넣으면 바뀝니다';
     } else {
       mn.textContent = '내 음악 파일 넣기 (선택)';
       mnote.textContent = 'HTML 저장본에만 담깁니다 · mp3';
@@ -2263,7 +2286,7 @@ var KIT = (function(){
     var b = e.target.closest('button[data-bgm]');
     if(!b) return;
     S.bgm = b.dataset.bgm;
-    renderBgmSeg(); schedulePreview(); scheduleSave();
+    renderBgmSeg(); renderFileNames(); schedulePreview(); scheduleSave();
   });
   $('mp3Input').addEventListener('change', function(e){
     var f = e.target.files && e.target.files[0];
