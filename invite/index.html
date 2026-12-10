@@ -2357,8 +2357,7 @@ var KIT = (function(){
     if(!w) toast('새 창이 막혔어요. 링크를 복사해 열어 주세요');
   });
 
-  function download(){
-    var html = KIT.buildInviteHTML(S);
+  function saveFile(html){
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var a = document.createElement('a');
     var n1 = (S.groom.name || '신랑').replace(/[\\/:*?"<>|]/g, '');
@@ -2369,6 +2368,30 @@ var KIT = (function(){
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
     toast('HTML 파일로 저장했어요');
+  }
+  function toDataUri(buf){
+    var bytes = new Uint8Array(buf), s = '', CH = 0x8000;
+    for(var i = 0; i < bytes.length; i += CH){
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    }
+    return 'data:audio/mpeg;base64,' + btoa(s);
+  }
+  /* 예시 음원을 쓰고 있으면 저장본 하나로 오프라인에서도 들리게 음원을 file에 담는다 */
+  function download(){
+    var url = KIT.SONG_URL ? KIT.SONG_URL() : '';
+    var needSong = !!url && !(S.mp3 && S.mp3.data) && (S.bgm || '') === 'song';
+    if(!needSong || !window.fetch){ saveFile(KIT.buildInviteHTML(S)); return; }
+    toast('음원까지 담는 중…');
+    fetch(url).then(function(r){
+      if(!r.ok) throw new Error('song ' + r.status);
+      return r.arrayBuffer();
+    }).then(function(buf){
+      var s2 = clone(S);
+      s2.mp3 = { name: '세상 모든 것 위에 사랑이겠소.mp3', data: toDataUri(buf) };
+      saveFile(KIT.buildInviteHTML(s2));
+    }).catch(function(){
+      saveFile(KIT.buildInviteHTML(S));
+    });
   }
   ['btnDownload', 'btnDownload2', 'btnDownload3'].forEach(function(id){
     var b = $(id);
